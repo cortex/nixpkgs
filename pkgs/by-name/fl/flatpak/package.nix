@@ -154,6 +154,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     substituteInPlace triggers/gtk-icon-cache.trigger \
       --replace-fail '/usr/share/icons/hicolor/index.theme' '/run/current-system/sw/share/icons/hicolor/index.theme'
+
+    substituteInPlace triggers/gtk-icon-cache.trigger \
+      --replace-fail 'cp /run/current-system' 'cp -f --no-preserve=mode /run/current-system'
   '';
 
   # Fixup PATHs in trigger scripts
